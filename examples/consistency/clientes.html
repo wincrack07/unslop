@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clientes · Mostrador</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; font: 14px/20px system-ui, sans-serif; color: #1c1c1a; background: #f6f6f4; }
+      .app { display: flex; min-height: 100vh; }
+      aside { flex: none; padding: 16px; background: #fff; border-right: 1px solid #e4e4e0; }
+      .brand { font-size: 16px; font-weight: 500; margin: 4px 8px 24px; }
+      nav { display: flex; flex-direction: column; gap: 2px; }
+      nav a { display: flex; align-items: center; gap: 8px; padding: 0 8px; border-radius: 8px; color: #5c5c57; text-decoration: none; }
+      nav a.on { background: #f0f0ec; color: #1c1c1a; }
+      main { flex: 1; min-width: 0; }
+      .head { display: flex; align-items: center; justify-content: space-between; }
+      h1 { margin: 0; }
+      .actions { display: flex; gap: 8px; }
+      button { font: inherit; cursor: pointer; }
+      .primary { color: #fff; border: 0; }
+      .quiet { background: none; color: #1c1c1a; border: 1px solid #d6d6d0; }
+      .panel { background: #fff; border: 1px solid #e4e4e0; }
+      .filters { display: flex; gap: 8px; margin-bottom: 16px; }
+      input { font: inherit; padding: 0 12px; border: 1px solid #d6d6d0; border-radius: 8px; background: #fff; width: 280px; }
+      table { width: 100%; border-collapse: collapse; }
+      th { text-align: left; color: #5c5c57; font-weight: 500; }
+      td { border-top: 1px solid #ecece8; }
+      .num { text-align: right; font-variant-numeric: tabular-nums; }
+      .foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+      /* Clientes */
+      aside { width: 240px; }
+      nav a { height: 36px; }
+      .ico { width: 16px; height: 16px; stroke-width: 1.5; }
+      main { padding: 32px; }
+      .head { margin-bottom: 24px; }
+      h1 { font-size: 24px; line-height: 32px; font-weight: 500; }
+      button { height: 36px; padding: 0 16px; border-radius: 8px; }
+      .primary { background: #1f5f4a; }
+      .panel { padding: 20px; border-radius: 12px; }
+      input { height: 36px; }
+      th { font-size: 12px; padding: 0 12px 8px; }
+      td { height: 44px; padding: 0 12px; }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <aside>
+        <div class="brand">Mostrador</div>
+        <nav>
+          <a href="#"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12l9-8 9 8M5 10v10h14V10"/></svg>Resumen</a>
+          <a href="#"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15l4-5 3 3 4-6"/></svg>Ventas</a>
+          <a href="#" aria-current="page" class="on"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20v-2a4 4 0 0 0-8 0v2M12 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/></svg>Clientes</a>
+          <a href="#"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4V8zm8 4v8m0-8l8-4m-8 4L4 8"/></svg>Productos</a>
+          <a href="#"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10m4 0h2M4 17h4m4 0h8M14 5v4M8 15v4"/></svg>Configuración</a>
+        </nav>
+      </aside>
+      <main>
+        <div class="head">
+          <h1>Clientes</h1>
+          <div class="actions">
+            <button class="quiet">Exportar</button>
+            <button class="primary">Nuevo cliente</button>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="filters"><input placeholder="Buscar" aria-label="Buscar" /></div>
+          <table>
+            <thead><tr><th>Nombre</th><th>Correo</th><th>Última compra</th><th class="num">Total</th></tr></thead>
+            <tbody>
+              <tr><td>María Fernanda Núñez</td><td>maria.nunez@example.com</td><td class="num">24 nov 2026</td><td class="num">$1,248.60</td></tr>
+              <tr><td>Luis Peña</td><td>luis.pena@example.com</td><td class="num">21 nov 2026</td><td class="num">$482.10</td></tr>
+              <tr><td>Carolina Ibáñez</td><td>carolina.ibanez@example.com</td><td class="num">18 nov 2026</td><td class="num">$96.00</td></tr>
+            </tbody>
+          </table>
+          <div class="foot">
+            <button class="quiet">Cancelar</button>
+            <button class="primary">Guardar</button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

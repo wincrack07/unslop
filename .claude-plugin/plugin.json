@@ -1,6 +1,6 @@
 {
   "name": "unslop",
-  "description": "Turns vibecoded, AI-looking UI into a designed interface with its own character. Fork with Spanish, Flutter, touch screens and agent workflows",
+  "description": "Turns vibecoded, AI-looking UI into a designed interface with its own character. Fork with Spanish, Flutter, touch screens, agent workflows and a consistency check across screens",
   "author": {
     "name": "Damir Sokolovsky",
     "url": "https://github.com/heydamir"

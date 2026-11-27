@@ -12,6 +12,7 @@ The skill says a screen should end up as one only this product could have. Here 
 - When it exists, it is the direction. Its accent, its spacing, its radii and its bans, like no gradients or no uppercase labels, replace the tokens of this skill wherever they differ.
 - The audit gets a second list: every place where the screen breaks its own system, like a color typed by hand next to a token that holds the same value, or an icon from another set. Those are the first fixes.
 - A rule of the system that you think is wrong still holds. Say so in the report.
+- With no written system, the neighbouring screens are the system. Measure the closest one and this one, as [consistency.md](consistency.md) describes, and take the neighbour's values.
 
 ## Inherit the direction
 

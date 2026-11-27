@@ -7,6 +7,7 @@ examples/*
 !examples/hero.html
 !examples/store.html
 !examples/panel-es.html
+!examples/consistency/
 !examples/assets/
 examples/assets/*
 !examples/assets/blob.webp

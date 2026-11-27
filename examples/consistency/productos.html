@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Productos · Mostrador</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; font: 14px/20px system-ui, sans-serif; color: #1c1c1a; background: #f6f6f4; }
+      .app { display: flex; min-height: 100vh; }
+      aside { flex: none; padding: 16px; background: #fff; border-right: 1px solid #e4e4e0; }
+      .brand { font-size: 16px; font-weight: 500; margin: 4px 8px 24px; }
+      nav { display: flex; flex-direction: column; gap: 2px; }
+      nav a { display: flex; align-items: center; gap: 8px; padding: 0 8px; border-radius: 8px; color: #5c5c57; text-decoration: none; }
+      nav a.on { background: #f0f0ec; color: #1c1c1a; }
+      main { flex: 1; min-width: 0; }
+      .head { display: flex; align-items: center; justify-content: space-between; }
+      h1 { margin: 0; }
+      .actions { display: flex; gap: 8px; }
+      button { font: inherit; cursor: pointer; }
+      .primary { color: #fff; border: 0; }
+      .quiet { background: none; color: #1c1c1a; border: 1px solid #d6d6d0; }
+      .panel { background: #fff; border: 1px solid #e4e4e0; }
+      .filters { display: flex; gap: 8px; margin-bottom: 16px; }
+      input { font: inherit; padding: 0 12px; border: 1px solid #d6d6d0; border-radius: 8px; background: #fff; width: 280px; }
+      table { width: 100%; border-collapse: collapse; }
+      th { text-align: left; color: #5c5c57; font-weight: 500; }
+      td { border-top: 1px solid #ecece8; }
+      .num { text-align: right; font-variant-numeric: tabular-nums; }
+      .foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+      /* Productos */
+      aside { width: 256px; }
+      nav a { height: 40px; }
+      .ico { width: 18px; height: 18px; stroke-width: 2; }
+      main { padding: 24px; }
+      .head { margin-bottom: 16px; }
+      h1 { font-size: 28px; line-height: 36px; font-weight: 600; }
+      button { height: 40px; padding: 0 20px; border-radius: 6px; }
+      .primary { background: #1e6650; }
+      .panel { padding: 24px; border-radius: 16px; }
+      input { height: 38px; }
+      th { font-size: 11px; padding: 0 16px 8px; text-transform: uppercase; letter-spacing: 0.08em; }
+      td { height: 52px; padding: 0 16px; }
+      .foot .quiet { height: 38px; }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <aside>
+        <div class="brand">Mostrador</div>
+        <nav>
+          <a href="#"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12l9-8 9 8M5 10v10h14V10"/></svg>Resumen</a>
+          <a href="#"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15l4-5 3 3 4-6"/></svg>Ventas</a>
+          <a href="#"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20v-2a4 4 0 0 0-8 0v2M12 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/></svg>Clientes</a>
+          <a href="#" aria-current="page" class="on"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4V8zm8 4v8m0-8l8-4m-8 4L4 8"/></svg>Productos</a>
+          <a href="#"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10m4 0h2M4 17h4m4 0h8M14 5v4M8 15v4"/></svg>Configuración</a>
+        </nav>
+      </aside>
+      <main>
+        <div class="head">
+          <h1>Productos</h1>
+          <div class="actions">
+            <button class="primary">Exportar</button>
+            <button class="primary">Agregar producto</button>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="filters"><input placeholder="Buscar" aria-label="Buscar" /></div>
+          <table>
+            <thead><tr><th>Nombre</th><th>Categoría</th><th class="num">Existencias</th><th class="num">Precio</th></tr></thead>
+            <tbody>
+              <tr><td>Café molido 340 g</td><td>Despensa</td><td class="num">48</td><td class="num">$7.50</td></tr>
+              <tr><td>Leche entera 1 L</td><td>Lácteos</td><td class="num">120</td><td class="num">$1.35</td></tr>
+              <tr><td>Pan de molde</td><td>Panadería</td><td class="num">16</td><td class="num">$2.80</td></tr>
+            </tbody>
+          </table>
+          <div class="foot">
+            <button class="quiet">Cancelar</button>
+            <button class="primary">Salvar</button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

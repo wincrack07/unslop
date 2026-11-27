@@ -1,6 +1,6 @@
 ---
 name: unslop
-description: Turns vibecoded, AI-looking UI into a designed interface with its own character. Finds a direction from the product itself, then fixes spacing, color, icons, copy, type, layout, details, visuals and motion in that order, and can generate a real hero visual with an image tool when one is available. Use when the user asks to unslop, polish, clean up or redesign a screen so it stops looking AI-generated («que no parezca hecho con IA», «pule esta pantalla»), or when a UI shows the usual tells like purple gradients, glows, gradient text, emoji labels, "New ✨" badges, glossy blobs, uppercase tracked labels, pulsing elements or uneven spacing. Works on React, Tailwind, HTML and CSS, Flutter, SwiftUI and server templates, for dashboards, apps, landing pages, point of sale and kiosk screens, in English, Spanish or right to left languages.
+description: Turns vibecoded, AI-looking UI into a designed interface with its own character. Finds a direction from the product itself, then fixes spacing, color, icons, copy, type, layout, details, visuals and motion in that order, and can generate a real hero visual with an image tool when one is available. Use when the user asks to unslop, polish, clean up or redesign a screen so it stops looking AI-generated («que no parezca hecho con IA», «pule esta pantalla»), or when a UI shows the usual tells like purple gradients, glows, gradient text, emoji labels, "New ✨" badges, glossy blobs, uppercase tracked labels, pulsing elements or uneven spacing. Works on React, Tailwind, HTML and CSS, Flutter, SwiftUI and server templates, for dashboards, apps, landing pages, point of sale and kiosk screens, in English, Spanish or right to left languages. Also audits consistency between the screens of one product: it measures sizes, spacing, type and colors on each screen and lists where they differ. Use that when the user asks to audit inconsistencies between screens, or says two screens do not match or feel different («audita inconsistencias entre pantallas», «estas dos pantallas no se ven iguales», «revisa diferencias de tamaño entre pantallas»).
 license: CC-BY-4.0
 metadata:
   author: Damir Sokolovsky
@@ -12,7 +12,7 @@ metadata:
 
 unslop was created by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), who started the Unslopping series on X. It is licensed under CC BY 4.0, so keep this credit in any copy or adaptation.
 
-This copy is a fork kept by Julio Saldaña. It adds the references on screens inside an existing product, Spanish, other toolkits, touch screens and working with other agents. The method and everything else are Damir's.
+This copy is a fork kept by Julio Saldaña. It adds the references on screens inside an existing product, Spanish, other toolkits, touch screens and working with other agents, and the consistency check across screens with its two scripts. The method and everything else are Damir's.
 
 Vibecoded UI fails in the same predictable ways. Every surface glows, every label has an emoji, spacing is whatever the model typed that day, and the copy shouts. Unslopping fixes the craft and keeps the product. The features, content and order of sections stay. What changes is that every size, color, word and image becomes deliberate.
 
@@ -49,13 +49,23 @@ Which visual styles tend to work, and which fail, is in [references/visuals.md](
    - **No slop.** Say so plainly and suggest two or three small refinements at most, with exact values. Apply them only if the user agrees, and stop there. Never change a good screen just to make it different.
 4. **Set the direction and stop.** Write the five lines described below. Show the audit and the direction to the user and wait for their answer before editing, since changing the direction later means redoing everything. If you have a tool for asking the user questions, ask through it, otherwise ask in plain text and stop. Skip the wait only when the user already said to just do it. When another agent started the run and nobody can answer, hand back the audit, the direction and your open questions as the result, as [references/agents.md](references/agents.md) describes.
 5. **Fix in nine passes, in order.** Finish a pass across the whole screen before starting the next. When nearly every line changes, plan the passes in order and then write the new screen in one go, as long as every pass is applied. Spacing comes first because everything else reads differently once the rhythm is right. Copy comes before type and layout because the length of the headline decides its size and where it sits. Visuals and motion come last because they should fit a screen that already works without them.
-6. **Check.** Run the checklist at the end of this file, render again and compare with the audit list. Anything still on the list gets fixed. In a repository, run its own checks too.
+6. **Check.** Run the checklist at the end of this file, render again and compare with the audit list. Anything still on the list gets fixed. In a repository, run its own checks too. When the run touched more than one screen, measure them against each other as [references/consistency.md](references/consistency.md) describes.
 7. **Report** the direction, a few lines per pass about what changed, and any image prompt you wrote.
 8. **Record, when asked or when the user wants something to share.** Build the story file and render the video described in [Story video](#story-video). If the user asks for it at the start, write each pass into the story file as you go.
 
 Keep a run quick. Render the screen to check it at most three times. When you generate an image, start it right after the direction is confirmed and keep doing the first passes while it runs, instead of waiting for it.
 
 Exact values for every pass live in [references/tokens.md](references/tokens.md).
+
+## Consistency between screens
+
+When the user asks whether screens match each other, or to audit inconsistencies or size differences between them, this is another job. Do not write a direction and do not run the passes. Read [references/consistency.md](references/consistency.md) and follow it. In a repository, or when another agent started the run, read [references/agents.md](references/agents.md) first, as in any run:
+
+1. Choose the screens and open each one under the same conditions: width, theme, account and state.
+2. Measure each with `scripts/measure.js` and compare the results with `scripts/compare.mjs`. Do not judge sizes from screenshots, a difference of 2px does not show in one.
+3. Find where each difference comes from in the code.
+4. Report what a person would see as different, each with its numbers, the value that should win and why, and stop.
+5. Fix only what the user picks, in the shared component or token, and measure again.
 
 ## Direction
 
@@ -243,5 +253,6 @@ It adds a few minutes, so make it only when the user wants it.
 - [ ] One screen of a bigger product follows [references/existing-product.md](references/existing-product.md): the product's own tokens, type and icon set, styles scoped to the screen, embedded previews and customer branding untouched, no internal names shown to the people using it, and a white label screen holds with a light, a dark and a loud customer color
 - [ ] Spanish screens follow [references/spanish.md](references/spanish.md): sentence case, accents, `¿` on questions, one way of addressing the reader, numbers and dates from the country's locale, the same keys in every language file
 - [ ] Touch screens follow [references/touch.md](references/touch.md): targets and text at the sizes for the device, nothing hidden behind hover, and what must be touched within reach
+- [ ] Screens of one product that were touched in the same run were measured against each other, as [references/consistency.md](references/consistency.md) describes, and what differs is fixed or reported
 - [ ] In a repository, its own checks were run and nothing was committed, installed or credited inside the product without being asked
 - [ ] Template check. If you swapped the product name for another product's, would the screen still fit? If yes, push the direction harder in the copy, the visual and the signature detail

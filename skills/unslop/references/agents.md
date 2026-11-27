@@ -45,7 +45,7 @@ How a run behaves when the screen lives in a real repository with its own rules,
   - the checks to run, and "do not commit".
 - Have a model from a different family review the result. Give it the before and after captures, the audit and the checklist, not the author's reasoning. Fix small findings yourself.
 - After a pass that changed copy, icons or layout, check that nothing became harder to use: an icon that lost its label, a button whose shorter name says less. A quick test with first-time-user subagents does this well, for example the [dummy-user](https://github.com/wincrack07/dummy-user) skill.
-- For several screens, do one first and agree on its direction with the user. Then write that direction into each of the other briefs, so the screens come back as one product.
+- For several screens, do one first and agree on its direction with the user. Then write that direction into each of the other briefs, so the screens come back as one product. When they are back, measure them against each other, as [consistency.md](consistency.md) describes. Agents that never saw each other's screens drift in the details.
 
 ---
 

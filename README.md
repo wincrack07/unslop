@@ -102,7 +102,7 @@ Spacing comes first because everything else reads differently once the rhythm is
 
 ## ✦ What this fork adds
 
-Five references the skill reads only when they apply, plus a few lines in the skill that point to them.
+Six references the skill reads only when they apply, plus a few lines in the skill that point to them.
 
 | Reference | Read when | What it brings |
 |---|---|---|
@@ -111,8 +111,41 @@ Five references the skill reads only when they apply, plus a few lines in the sk
 | [**Beyond React and Tailwind**](skills/unslop/references/stacks.md) | Flutter, SwiftUI, Compose, or server templates on a CSS framework | What the signs look like and how each pass translates there, and how to check the result, golden tests included. |
 | [**Touch screens**](skills/unslop/references/touch.md) | Phones, tablets, counters and kiosks | Sizes for each device, nothing hidden behind hover, reach on tall screens, contrast under bright light, and density chosen by who touches it. |
 | [**Repositories and agents**](skills/unslop/references/agents.md) | The screen lives in a repository, or another agent is involved, as in T3 Code | The repository's rules first and its own checks after. Screenshots through the browser the session already has. What to do when nobody can approve the direction, and how to hand a run to another agent. |
+| [**Consistency across screens**](skills/unslop/references/consistency.md) | You ask whether the screens of a product match, or a run touched more than one | A second job that runs no passes. It measures every screen in the browser, lists each difference with its numbers, like a sidebar of 240 against 256 or a button of 36 against 40, says which value should win, and stops for you to pick. |
 
 It also honors the system's reduced motion setting in the Motion pass, and adds a Spanish example to try it on.
+
+### Consistency check
+
+A product built one prompt at a time has one button per prompt. Each screen can look fine alone and the product still reads as several. People feel a title that is 24 on one screen and 28 on the next without being able to name it, and a screenshot will not show a difference of 2px, so the check measures the rendered page.
+
+```text
+/unslop audit the inconsistencies between the customers and products screens
+/unslop audita las inconsistencias entre clientes, productos y pedidos
+```
+
+Two scripts do the measuring. `measure.js` runs in the page, through the browser the session already has, and returns the position, size, padding, radius, colors and type of the shell, the title and every control. `compare.mjs` reads one result per screen and prints the report. It needs only Node:
+
+```bash
+node skills/unslop/scripts/measure.mjs examples/consistency/clientes.html clientes.json --name Clientes
+node skills/unslop/scripts/measure.mjs examples/consistency/productos.html productos.json --name Productos
+node skills/unslop/scripts/compare.mjs clientes.json productos.json
+```
+
+Part of what it prints for those two:
+
+```text
+| Part    | Property  | Clientes | Productos | Difference |
+| sidebar | width     | 240      | 256       | 16         |
+| title   | font size | 24       | 28        | 4          |
+
+| Kind           | Property | Clientes | Productos | Difference |
+| button, filled | height   | 36 ×2    | 40 ×3     | 4          |
+| input          | height   | 36 ×1    | 38 ×1     | 2, subtle  |
+| row            | height   | 44 ×3    | 52 ×3     | 8          |
+```
+
+The report also lists one element that changed between screens, like an Export button that is outlined on one and filled on the other, a kind with two values inside one screen, and the words on the buttons side by side, where `Guardar` sits next to `Salvar`. The agent then finds each cause in the code and proposes the value that should win. Nothing is changed until you choose.
 
 ## ✦ Use
 
@@ -123,9 +156,10 @@ In Claude Code, type `/unslop` with what you want, or `/unslop:unslop` if anothe
 /unslop the hero of https://example.com
 /unslop my landing page and make the story video so I can post it
 /unslop la pantalla de usuarios, sin cambiar el look del panel
+/unslop audita las inconsistencias entre clientes y productos
 ```
 
-Try it on the vibecoded screens in [examples](examples). `panel-es.html` is a Spanish one, for the rules this fork adds.
+Try it on the vibecoded screens in [examples](examples). `panel-es.html` is a Spanish one, for the rules this fork adds, and the two screens in `consistency` differ from each other on purpose.
 
 ## ✦ Install
 
@@ -198,6 +232,7 @@ If you copied unslop into `~/.claude/skills/` or a project's `.claude/skills/` b
 
 - Story videos also require ffmpeg installed and available on your PATH.
 - To take a screenshot of a project you can run, none of that is needed: the skill uses the browser the session already has.
+- The consistency check needs only Node, because it measures through that same browser. `measure.mjs` is there for when you would rather use Playwright.
 
 </details>
 
@@ -207,7 +242,7 @@ If you copied unslop into `~/.claude/skills/` or a project's `.claude/skills/` b
 ```text
 skills/unslop/
 ├── SKILL.md                    the run, the direction, the nine passes and the checklist
-├── scripts/                    snapshot of a live site and the story video
+├── scripts/                    snapshot of a live site, the story video, and measure and compare for the consistency check
 └── references/
     ├── signs.md                every sign of slop, with its fix
     ├── tokens.md               starting values for each pass
@@ -219,7 +254,8 @@ skills/unslop/
     ├── spanish.md              fork: Spanish
     ├── stacks.md               fork: Flutter, SwiftUI, Compose, server templates
     ├── touch.md                fork: phones, counters and kiosks
-    └── agents.md               fork: repositories, agents and T3 Code
+    ├── agents.md               fork: repositories, agents and T3 Code
+    └── consistency.md          fork: differences between the screens of one product
 examples/                       vibecoded screens to try it on
 ```
 
