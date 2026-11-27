@@ -1,6 +1,6 @@
 ---
 name: unslop
-description: Turns vibecoded, AI-looking UI into a designed interface with its own character. Finds a direction from the product itself, then fixes spacing, color, icons, copy, type, layout, details, visuals and motion in that order, and can generate a real hero visual with an image tool when one is available. Use when the user asks to unslop, polish, clean up or redesign a screen so it stops looking AI-generated, or when a UI shows the usual tells like purple gradients, glows, gradient text, emoji labels, "New ✨" badges, glossy blobs, uppercase tracked labels, pulsing elements or uneven spacing. Works on React, Tailwind, HTML and CSS, for dashboards, apps and landing pages.
+description: Turns vibecoded, AI-looking UI into a designed interface with its own character. Finds a direction from the product itself, then fixes spacing, color, icons, copy, type, layout, details, visuals and motion in that order, and can generate a real hero visual with an image tool when one is available. Use when the user asks to unslop, polish, clean up or redesign a screen so it stops looking AI-generated («que no parezca hecho con IA», «pule esta pantalla»), or when a UI shows the usual tells like purple gradients, glows, gradient text, emoji labels, "New ✨" badges, glossy blobs, uppercase tracked labels, pulsing elements or uneven spacing. Works on React, Tailwind, HTML and CSS, Flutter, SwiftUI and server templates, for dashboards, apps, landing pages, point of sale and kiosk screens, in English, Spanish or right to left languages.
 license: CC-BY-4.0
 metadata:
   author: Damir Sokolovsky
@@ -11,6 +11,8 @@ metadata:
 # Unslop
 
 unslop was created by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), who started the Unslopping series on X. It is licensed under CC BY 4.0, so keep this credit in any copy or adaptation.
+
+This copy is a fork kept by Julio Saldaña. It adds the references on screens inside an existing product, Spanish, other toolkits, touch screens and working with other agents. The method and everything else are Damir's.
 
 Vibecoded UI fails in the same predictable ways. Every surface glows, every label has an emoji, spacing is whatever the model typed that day, and the copy shouts. Unslopping fixes the craft and keeps the product. The features, content and order of sections stay. What changes is that every size, color, word and image becomes deliberate.
 
@@ -32,18 +34,22 @@ Which visual styles tend to work, and which fail, is in [references/visuals.md](
 
 ## Run it
 
-1. **Look at the screen.** Find the files that render it. If you can run the app or open the file in a browser and take a screenshot, do it, so you judge what people see and not only the code.
+1. **Look at the screen.** When the screen lives in a repository, or another agent started this run, or you are about to hand it to one, read [references/agents.md](references/agents.md) before anything else. Find the files that render it. If you can run the app or open the file in a browser and take a screenshot, do it, so you judge what people see and not only the code.
    - Only a link to a live site, no code? Save the page with `node <skill folder>/scripts/snapshot.mjs <url> unslop/original.html` and work on a copy of that file. A local HTML file works in place of the URL. Add `--dark` or `--light` to match the theme the user sees. It also saves `original.live.png`, a screenshot of the live page, so render the saved copy and compare the two before you start. The script scrolls through the page first, so lazy-loaded sections and images are captured. Animated backgrounds drawn by scripts do not survive, so describe them in the audit from the live page.
    - Only a screenshot? Rebuild the screen as one static HTML file first, matching it closely, and treat that as the original.
    - In both cases the result is a redesigned page in code that the user can hand to whoever owns the real site, so say that in the report.
-2. **Audit.** Go through [references/signs.md](references/signs.md) and list every sign you find, one line each with where it lives. If the screen is in Arabic, Persian, Urdu or Hebrew, or should be, read [references/rtl.md](references/rtl.md) first. Its rules win where they differ from the passes.
+2. **Audit.** Go through [references/signs.md](references/signs.md) and list every sign you find, one line each with where it lives. If the screen is in Arabic, Persian, Urdu or Hebrew, or should be, read [references/rtl.md](references/rtl.md) first. Its rules win where they differ from the passes. Read each of these that applies before the audit as well. Their rules also win where they differ from the passes:
+   - The screen is one part of a product that is not being redesigned with it, the project has its own design system, or each customer brings their own brand: [references/existing-product.md](references/existing-product.md).
+   - The interface text is in Spanish: [references/spanish.md](references/spanish.md).
+   - It is not built with web CSS, like Flutter, SwiftUI or Compose, or it is a server template on a CSS framework, or the project's linter enforces its tokens: [references/stacks.md](references/stacks.md). A plain HTML, CSS, React or Tailwind screen does not need it.
+   - It is used with a finger, on a phone, a tablet, a counter or a kiosk, even if only some of the time: [references/touch.md](references/touch.md).
 3. **Decide how much to change.** Read the audit honestly before planning anything.
    - **Heavy slop**, many signs across color, type, icons and copy. Run the full process below.
    - **Light slop**, a screen that is mostly designed with a few signs left. Polish mode. Fix only what the audit found, take the direction from the existing brand instead of inventing a new one, and keep the palette, type, layout and visual. Bigger ideas, like a moment that is missing or a scene for the hero, go into the report as suggestions, not changes.
    - **No slop.** Say so plainly and suggest two or three small refinements at most, with exact values. Apply them only if the user agrees, and stop there. Never change a good screen just to make it different.
-4. **Set the direction and stop.** Write the five lines described below. Show the audit and the direction to the user and wait for their answer before editing, since changing the direction later means redoing everything. If you have a tool for asking the user questions, ask through it, otherwise ask in plain text and stop. Skip the wait only when the user already said to just do it.
+4. **Set the direction and stop.** Write the five lines described below. Show the audit and the direction to the user and wait for their answer before editing, since changing the direction later means redoing everything. If you have a tool for asking the user questions, ask through it, otherwise ask in plain text and stop. Skip the wait only when the user already said to just do it. When another agent started the run and nobody can answer, hand back the audit, the direction and your open questions as the result, as [references/agents.md](references/agents.md) describes.
 5. **Fix in nine passes, in order.** Finish a pass across the whole screen before starting the next. When nearly every line changes, plan the passes in order and then write the new screen in one go, as long as every pass is applied. Spacing comes first because everything else reads differently once the rhythm is right. Copy comes before type and layout because the length of the headline decides its size and where it sits. Visuals and motion come last because they should fit a screen that already works without them.
-6. **Check.** Run the checklist at the end of this file, render again and compare with the audit list. Anything still on the list gets fixed.
+6. **Check.** Run the checklist at the end of this file, render again and compare with the audit list. Anything still on the list gets fixed. In a repository, run its own checks too.
 7. **Report** the direction, a few lines per pass about what changed, and any image prompt you wrote.
 8. **Record, when asked or when the user wants something to share.** Build the story file and render the video described in [Story video](#story-video). If the user asks for it at the start, write each pass into the story file as you go.
 
@@ -172,6 +178,7 @@ If the product already has a real brand, like a logo file, a color or a typeface
 - Keep motion that explains something. A hover is a quick color or surface change, a press is a tiny scale down, a menu fades and rises a few pixels from where it opens, a changed number tweens.
 - Transition color, background, border, opacity and transform, and name them, like `transition-colors` or `transition-[transform,opacity]` in Tailwind, instead of a catch all. Never animate width, height, top, left, margins or large blurs, they stutter on weak devices.
 - One easing curve and a few durations across the screen, from the tokens. Short for feedback, a little longer for things that enter.
+- Honor the system's reduced motion setting, `prefers-reduced-motion` on the web. With it on, things change in place without moving.
 - At most one entrance on load, a short fade and rise for the main content with a small stagger. Not every card flying in from a different side.
 
 ## Story video
@@ -233,4 +240,8 @@ It adds a few minutes, so make it only when the user wants it.
 - [ ] A hero has a real visual or a product preview with at least one moment, never filler and never a labeled placeholder
 - [ ] The first screen is composed as a whole with no dead empty band
 - [ ] No looping or bouncy motion, one easing curve, no animated layout properties
+- [ ] One screen of a bigger product follows [references/existing-product.md](references/existing-product.md): the product's own tokens, type and icon set, styles scoped to the screen, embedded previews and customer branding untouched, no internal names shown to the people using it, and a white label screen holds with a light, a dark and a loud customer color
+- [ ] Spanish screens follow [references/spanish.md](references/spanish.md): sentence case, accents, `¿` on questions, one way of addressing the reader, numbers and dates from the country's locale, the same keys in every language file
+- [ ] Touch screens follow [references/touch.md](references/touch.md): targets and text at the sizes for the device, nothing hidden behind hover, and what must be touched within reach
+- [ ] In a repository, its own checks were run and nothing was committed, installed or credited inside the product without being asked
 - [ ] Template check. If you swapped the product name for another product's, would the screen still fit? If yes, push the direction harder in the copy, the visual and the signature detail

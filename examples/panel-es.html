@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MostradorAI Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        background: radial-gradient(90% 70% at 15% 0%, #4c1d95 0%, #1e1b4b 45%, #0b1026 100%);
+      }
+      .gradient-text {
+        background: linear-gradient(135deg, #f0abfc 0%, #818cf8 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .glow-pill {
+        background: linear-gradient(135deg, #a855f7 0%, #3b82f6 100%);
+        box-shadow: 0 0 14px rgba(168, 85, 247, 0.6);
+      }
+      .glass-card {
+        background: linear-gradient(115deg, rgba(91, 33, 182, 0.55) 0%, rgba(30, 58, 138, 0.55) 100%);
+        border: 1px solid rgba(167, 139, 250, 0.55);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.22),
+          0 0 26px rgba(139, 92, 246, 0.35);
+      }
+      .row-actions {
+        opacity: 0;
+      }
+      tr:hover .row-actions {
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen text-white">
+    <div class="mx-auto flex max-w-[1180px] gap-[22px] px-[18px] py-[26px]">
+      <aside class="glass-card w-[230px] shrink-0 rounded-[28px] p-[18px]">
+        <div class="mb-[26px] flex items-center gap-[9px]">
+          <div class="glow-pill flex h-[38px] w-[38px] items-center justify-center rounded-[13px] text-[19px]">✨</div>
+          <span class="gradient-text text-[21px] font-black tracking-tight">MostradorAI</span>
+        </div>
+        <p class="mb-[7px] text-[10px] font-bold uppercase tracking-[0.22em] text-violet-300/80">Navegacion</p>
+        <nav class="space-y-[5px] text-[14px] font-semibold">
+          <a class="glow-pill flex items-center gap-[9px] rounded-full px-[13px] py-[9px]" href="#">🏠 Dashboard</a>
+          <a class="flex items-center gap-[11px] rounded-full px-[13px] py-[7px] text-violet-200" href="#">🛒 Ventas Del Dia</a>
+          <a class="flex items-center gap-[8px] rounded-full px-[13px] py-[11px] text-violet-200" href="#">📦 Productos <span class="glow-pill ml-auto rounded-full px-[7px] text-[11px]">128 📦</span></a>
+          <a class="flex items-center gap-[9px] rounded-full px-[13px] py-[8px] text-violet-200" href="#">👥 Empleados</a>
+          <a class="flex items-center gap-[10px] rounded-full px-[13px] py-[9px] text-violet-200" href="#">⚙️ Settings</a>
+        </nav>
+        <p class="mb-[7px] mt-[31px] text-[10px] font-bold uppercase tracking-[0.22em] text-violet-300/80">Tu Plan</p>
+        <div class="glass-card rounded-[19px] p-[13px] text-[12px]">
+          <span class="glow-pill rounded-full px-[9px] py-[2px] text-[10px] font-extrabold">PRO ✨</span>
+          <p class="mt-[9px] text-violet-100">Potencie su negocio con el poder de la IA!!</p>
+          <button class="glow-pill mt-[11px] w-[120px] truncate rounded-full py-[7px] text-[12px] font-bold">Actualizar Suscripción Ahora</button>
+        </div>
+      </aside>
+
+      <main class="flex-1">
+        <div class="mb-[23px] flex items-center justify-between">
+          <div>
+            <h1 class="gradient-text text-[34px] font-black tracking-tight">Bienvenido De Nuevo, Julio! 👋</h1>
+            <p class="mt-[3px] text-[13px] italic text-violet-200">Aqui esta el resumen magico de su tienda para November 27, 2026</p>
+          </div>
+          <div class="flex items-center gap-[9px]">
+            <input class="glass-card w-[250px] rounded-full px-[15px] py-[9px] text-[13px] placeholder-violet-300" placeholder="Busca cualquier cosa aqui..." />
+            <button class="glow-pill animate-pulse rounded-full px-[17px] py-[9px] text-[13px] font-extrabold">+ Nueva Venta 🚀</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-[17px]">
+          <div class="glass-card rounded-[24px] p-[19px] transition-all hover:scale-105">
+            <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-violet-300">Ventas De Hoy 💰</p>
+            <p class="gradient-text mt-[7px] text-[33px] font-black">$4.821,50</p>
+            <p class="mt-[5px] text-[12px] font-bold text-emerald-300">+12%!! 📈</p>
+          </div>
+          <div class="glass-card rounded-[24px] p-[21px] transition-all hover:scale-105">
+            <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-violet-300">Tickets 🧾</p>
+            <p class="gradient-text mt-[9px] text-[33px] font-black">1 ventas</p>
+            <p class="mt-[5px] text-[12px] font-bold text-rose-300">3 menos!! 😬</p>
+          </div>
+          <div class="glass-card rounded-[24px] p-[17px] transition-all hover:scale-105">
+            <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-violet-300">Producto(s) Agotados ⚠️</p>
+            <p class="gradient-text mt-[7px] text-[33px] font-black">07</p>
+            <p class="mt-[5px] text-[12px] font-bold text-amber-300">Revise su inventario ya!</p>
+          </div>
+        </div>
+
+        <div class="glass-card mt-[19px] rounded-[26px] p-[21px]">
+          <div class="mb-[13px] flex items-center justify-between">
+            <h2 class="text-[17px] font-extrabold">Ultimas Ventas 🔥</h2>
+            <span class="glow-pill rounded-full px-[11px] py-[3px] text-[11px] font-bold">New ✨</span>
+          </div>
+          <table class="w-full text-left text-[13px]">
+            <thead class="text-[10px] uppercase tracking-[0.2em] text-violet-300">
+              <tr>
+                <th class="pb-[9px]">Cliente</th>
+                <th class="pb-[9px]">payment_method</th>
+                <th class="pb-[9px]">Estado</th>
+                <th class="pb-[9px]">Total</th>
+                <th class="pb-[9px]"></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-t border-violet-400/40">
+                <td class="py-[11px]">Maria Fernanda Nunez</td>
+                <td>CARD_TERMINAL_2</td>
+                <td><span class="glow-pill rounded-full px-[9px] py-[2px] text-[11px] font-bold">Pagado ✅</span></td>
+                <td>$124,860.40</td>
+                <td class="row-actions">🗑️ Remover <span class="ml-[6px]">✅ Salvar</span></td>
+              </tr>
+              <tr class="border-t border-violet-400/40">
+                <td class="py-[9px]">Luis Peña</td>
+                <td>null</td>
+                <td><span class="rounded-full bg-rose-500/80 px-[9px] py-[2px] text-[11px] font-bold shadow-[0_0_12px_rgba(244,63,94,0.7)]">Error 500 ❌</span></td>
+                <td>$48.210</td>
+                <td class="row-actions">🗑️ Remover <span class="ml-[6px]">✅ Salvar</span></td>
+              </tr>
+              <tr class="border-t border-violet-400/40">
+                <td class="py-[13px]">uid: 8f3a-22c1</td>
+                <td>CASH</td>
+                <td><span class="glow-pill rounded-full px-[9px] py-[2px] text-[11px] font-bold">Pendiente ⏳</span></td>
+                <td>$[X]</td>
+                <td class="row-actions">🗑️ Remover <span class="ml-[6px]">✅ Salvar</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="mt-[13px] text-[12px] text-violet-200">Esta seguro que desea continuar? Ingresa tu clave para confirmar.</p>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

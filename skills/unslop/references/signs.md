@@ -108,6 +108,53 @@ The fixes are explained in [rtl.md](rtl.md).
 - Arabic hype and greetings, like `تجربة ثورية!` or `أهلاً بعودتك! 👋` → what the product does, the page name as the title
 - Gradient text, glow or animation on Quranic or other quoted text → plain text in a reading face, exact from a verified source
 
+## Text written for developers
+
+These apply to any screen. The fixes are explained in the section of the same name in [existing-product.md](existing-product.md), and only that section is needed for a standalone screen.
+
+- Internal keys, enum values or ids shown to the person using the screen, like `checkout.tax_mode`, `ORDER_TYPE_2` or `uid` → the words that person would use, with the internal name kept for support roles only
+- `null`, `true`, `undefined`, `NaN` or `[object Object]` shown as a value → `None`, `Yes`, or an empty state
+- An error that is only a code or a stack trace → what happened and what to do next
+- A label in another language than the rest of the screen, or a string missing from one of the product's languages → the same text in every language file
+- Help text under every control explaining what its label should have said → a clearer label, and no help
+
+## A screen that ignores its product
+
+The fixes are explained in [existing-product.md](existing-product.md).
+
+- Colors and sizes typed by hand next to tokens that hold the same values → the tokens
+- A second icon set, font or button style on one screen of a product → the product's own
+- Styles for one screen written against bare tags or shared classes, like `.btn` → scoped to the screen
+- A dark theme, a second accent or a new card style that exists on this screen only → remove, and suggest it for the whole product
+- An embedded preview of a phone, a kiosk or an email restyled to match the page around it → the preview as the real thing looks
+- The demo customer's color typed into the code of a white label screen → the accent from the theme, with text chosen by contrast
+
+## Spanish
+
+The fixes are explained in [spanish.md](spanish.md).
+
+- Every Word Capitalized, like `Guardar Cambios` → `Guardar cambios`
+- Missing accents or `ñ`, like `Configuracion` or `Ano` → `Configuración`, `Año`
+- A question with only the closing mark, like `Eliminar?` → `¿Eliminar?`
+- `tú` and `usted` on the same screen → one of them
+- English left in or half translated, like `Dashboard`, `Login`, `Salvar` or `Remover` → `Panel`, `Iniciar sesión`, `Guardar`, `Quitar`
+- Numbers and dates in another country's format, or from a bare `es` locale, like `1.234,56` in Mexico or `November 27` → the format of the product's country
+- `1 productos` or `producto(s)` → real plural forms
+- Labels cut off because the control was sized for the English word → room for the longest string
+- `lang="en"`, or no `lang`, on a Spanish page → `lang="es"` or the country's code
+
+## Touch screens
+
+The fixes are explained in [touch.md](touch.md).
+
+- Targets under 44, or rows of 32 on a screen used with a finger → the sizes for the device
+- Text under 12 on a phone, or under 16 on a kiosk → the smallest size for the device
+- A screen people open on a phone with no layout for that width, so it scrolls sideways → one column in reading order, as the Layout pass describes
+- Actions that only appear on hover → always visible, or behind one visible button
+- Delete right next to confirm → apart
+- Light weights and 6% hairlines on a screen used under bright light → weight 400 and up, real borders
+- Everything a kiosk customer must touch at the top of a tall screen → in the lower two thirds
+
 ## Template look
 
 These are not slop, but they are what a cleaned up screen falls back to when nobody made a decision. Watch for them after the passes.

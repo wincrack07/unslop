@@ -1,7 +1,10 @@
 {
   "name": "unslop",
-  "description": "Turns vibecoded, AI-looking UI into a designed interface with its own character",
-  "author": { "name": "Damir Sokolovsky", "url": "https://github.com/heydamir" },
-  "homepage": "https://github.com/heydamir/unslop",
+  "description": "Turns vibecoded, AI-looking UI into a designed interface with its own character. Fork with Spanish, Flutter, touch screens and agent workflows",
+  "author": {
+    "name": "Damir Sokolovsky",
+    "url": "https://github.com/heydamir"
+  },
+  "homepage": "https://github.com/wincrack07/unslop",
   "license": "CC-BY-4.0"
 }
